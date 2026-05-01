@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Horta</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f2f7f3;
+  margin: 0;
+  padding: 10px;
+}
+
+.container {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: auto;
+}
+
+h2 {
+  color: #2e7d32;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #2e7d32;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 16px;
+}
+
+.resultado {
+  background: #e8f5e9;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 8px;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🌱 Relatório de Visita</h2>
+
+<label>Data:</label>
+<input type="date" id="data">
+
+<label>Local:</label>
+<input type="text" id="local">
+
+<label>Responsável:</label>
+<input type="text" id="responsavel">
+
+<label>Cultivos:</label>
+<input type="text" placeholder="Ex: alface, couve" id="cultivo">
+
+<label>Problemas observados:</label>
+<textarea id="problemas"></textarea>
+
+<label>Irrigação:</label>
+<select id="irrigacao">
+  <option>Adequada</option>
+  <option>Excesso</option>
+  <option>Falta</option>
+</select>
+
+<label>Higiene:</label>
+<select id="higiene">
+  <option>Adequada</option>
+  <option>Precisa melhorar</option>
+</select>
+
+<label>Perdas observadas:</label>
+<textarea id="perdas"></textarea>
+
+<label>Ações realizadas:</label>
+<textarea id="acoes"></textarea>
+
+<label>Recomendações:</label>
+<textarea id="recomendacoes"></textarea>
+
+<button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+<div id="resultado" class="resultado"></div>
+
+</div>
+
+<script>
+function gerarRelatorio() {
+  let texto = `
+📄 RELATÓRIO DE VISITA
+
+📅 Data: ${data.value}
+📍 Local: ${local.value}
+👤 Responsável: ${responsavel.value}
+
+🌿 Cultivos:
+${cultivo.value}
+
+⚠️ Problemas:
+${problemas.value}
+
+💧 Irrigação: ${irrigacao.value}
+🧼 Higiene: ${higiene.value}
+
+🥬 Perdas:
+${perdas.value}
+
+✅ Ações realizadas:
+${acoes.value}
+
+📌 Recomendações:
+${recomendacoes.value}
+`;
+
+  let resultado = document.getElementById("resultado");
+  resultado.style.display = "block";
+  resultado.innerText = texto;
+}
+</script>
+
+</body>
+</html>
